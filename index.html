@@ -498,7 +498,7 @@ button:active{
   position:relative; 
   overflow:hidden; 
   border-radius:18px; 
-  background:radial-gradient(circle,#242a3c,#0b0e14 65%); 
+  background:radial-gradient(circle,rgba(36,42,60,.72),transparent 68%); 
 } 
  
 .die{ 
@@ -858,71 +858,53 @@ button:active{
   border-color:rgba(98,217,255,.4); 
 } 
  
-/* COLOR SETTINGS */
-.color-settings{display:grid;gap:12px}
+/* COLOR SETTINGS / PRESETS */
+.color-settings{display:grid;gap:9px}
 .color-setting{
-  display:block;
-  padding:12px;
-  border-radius:19px;
-  background:
-    radial-gradient(circle at 8% 0%,rgba(255,255,255,.07),transparent 34%),
-    linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
-  border:1px solid rgba(255,255,255,.10);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 26px rgba(0,0,0,.14);
-}
-.color-setting-title{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.color-setting-title b{font-size:14px;line-height:1.15}
-.color-setting-title small{font-size:10px;font-weight:650;color:var(--muted);white-space:nowrap}
-.color-value-row{
   display:grid;
-  grid-template-columns:56px minmax(0,1fr) 48px;
+  grid-template-columns:minmax(0,1fr) 54px;
   align-items:center;
   gap:10px;
-  padding:8px;
+  padding:10px 11px;
   border-radius:15px;
-  background:rgba(0,0,0,.16);
-  border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.09);
 }
-.color-preview{
-  width:56px;height:42px;border-radius:12px;
-  border:1px solid rgba(255,255,255,.20);
-  box-shadow:inset 0 1px 2px rgba(255,255,255,.22),inset 0 -10px 18px rgba(0,0,0,.12),0 5px 14px rgba(0,0,0,.18);
-  position:relative;overflow:hidden;
-}
-.color-preview:after{
-  content:"";position:absolute;inset:0;
-  background:radial-gradient(circle at 28% 22%,rgba(255,255,255,.48),transparent 28%),
-             linear-gradient(125deg,transparent 34%,rgba(255,255,255,.10) 48%,transparent 63%);
-  pointer-events:none;
-}
-.color-hex{
-  width:100%;height:42px;padding:0 12px;
-  border-radius:12px;border:1px solid rgba(255,255,255,.10);
-  background:rgba(255,255,255,.045);color:var(--txt);
-  font:700 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
-  letter-spacing:.04em;outline:none;text-transform:uppercase;
-}
-.color-hex:focus{border-color:rgba(140,243,255,.42);box-shadow:0 0 0 3px rgba(140,243,255,.08)}
+.color-setting-title{min-width:0}
+.color-setting-title b{display:block;font-size:13px;line-height:1.2}
+.color-setting-title small{display:block;font-size:10px;color:var(--muted);margin-top:3px}
 .color-picker{
-  width:48px;height:42px;padding:4px;
-  border-radius:12px;border:1px solid rgba(255,255,255,.12);
-  background:rgba(255,255,255,.055);cursor:pointer;
+  width:54px;height:40px;padding:3px;
+  border-radius:11px;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.05);cursor:pointer;
   -webkit-appearance:none;appearance:none;
 }
 .color-picker::-webkit-color-swatch-wrapper{padding:0}
 .color-picker::-webkit-color-swatch{border:0;border-radius:8px}
 .color-picker::-moz-color-swatch{border:0;border-radius:8px}
 .color-picker:active{transform:scale(.95)}
-@media(max-width:600px){
-  .sheet{padding:12px;border-radius:22px}
-  .color-settings{gap:10px}
-  .color-setting{padding:11px;border-radius:18px}
-  .color-setting-title{margin-bottom:9px}
-  .color-value-row{grid-template-columns:52px minmax(0,1fr) 46px;gap:8px;padding:7px}
-  .color-preview{width:52px;height:40px}
-  .color-hex,.color-picker{height:40px}
-  .color-picker{width:46px}
+
+.preset-actions{display:grid;gap:7px}
+.preset-btn{
+  width:100%;height:45px;border-radius:13px;
+  background:#ffffff12;border:1px solid var(--line);
+  font-weight:800;
 }
+.preset-list{display:grid;gap:7px;max-height:55dvh;overflow:auto}
+.preset-row{
+  width:100%;min-height:45px;padding:9px 12px;
+  border-radius:13px;background:#ffffff0d;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  text-align:left;font-weight:750;
+}
+.preset-row small{color:var(--muted);font-size:9px;font-weight:600}
+.preset-empty{color:#8d96a7;text-align:center;padding:28px 10px;font-size:12px}
+.preset-save-name{
+  width:100%;height:45px;padding:0 12px;border-radius:12px;
+  background:#ffffff0d;border:1px solid var(--line);
+  color:var(--txt);outline:none;
+}
+.preset-save-name:focus{border-color:rgba(140,243,255,.42)}
 
 /* NOTES */ 
  
@@ -1226,6 +1208,7 @@ const state={
   bg:"",
   playerBg:localStorage.getItem("ygo-player-bg")||"",
   lpColor:localStorage.getItem("ygo-lp-color")||"",
+  lpBarScheme:localStorage.getItem("ygo-lp-bar-scheme")||"classic",
   images:[ 
     localStorage.getItem("ygo-image-1")||"", 
     localStorage.getItem("ygo-image-2")||"" 
@@ -1308,7 +1291,8 @@ function save(){
     timerInitialSeconds:state.timerInitialSeconds,
     timerQuickTarget:state.timerQuickTarget,
     playerBg:state.playerBg,
-    lpColor:state.lpColor
+    lpColor:state.lpColor,
+    lpBarScheme:state.lpBarScheme
   })); 
  
   if(state.playerBg){
@@ -1379,6 +1363,9 @@ function loadState(){
     }
     if(typeof x.lpColor==="string"&&/^#[0-9a-fA-F]{6}$/.test(x.lpColor)){
       state.lpColor=x.lpColor;
+    }
+    if(typeof x.lpBarScheme==="string"&&["classic","violet","gold","forest","sky"].includes(x.lpBarScheme)){
+      state.lpBarScheme=x.lpBarScheme;
     } 
  
   }catch(e){ 
@@ -1444,49 +1431,25 @@ function applyBackground(){
  
 /* LIFE POINTS */ 
  
-function lifeColor(v){ 
- 
-  v=Math.max(0,Number(v)||0); 
- 
-  const s=[ 
-    [8000,92,235,138], 
-    [7000,105,228,126], 
-    [6000,151,225,91], 
-    [5000,196,222,70], 
-    [4000,232,218,58], 
-    [3000,245,181,50], 
-    [2000,245,133,48], 
-    [1000,239,91,67], 
-    [0,205,42,67] 
-  ]; 
- 
-  if(v>=8000){ 
-    return["rgb(92,235,138)","rgba(92,235,138,.38)"]; 
-  } 
- 
-  for(let i=0;i<s.length-1;i++){ 
- 
-    const h=s[i]; 
-    const l=s[i+1]; 
- 
-    if(v<=h[0]&&v>=l[0]){ 
- 
-      const p=(h[0]-v)/(h[0]-l[0]); 
- 
-      const r=Math.round(h[1]+(l[1]-h[1])*p); 
-      const g=Math.round(h[2]+(l[2]-h[2])*p); 
-      const b=Math.round(h[3]+(l[3]-h[3])*p); 
- 
-      return[ 
-        `rgb(${r},${g},${b})`, 
-        `rgba(${r},${g},${b},.30)` 
-      ]; 
-    } 
-  } 
- 
-  return["rgb(205,42,67)","rgba(205,42,67,.35)"]; 
-} 
- 
+function lifeColor(v){
+  v=Math.max(0,Number(v)||0);
+  const schemes={
+    classic:["#5ceb8a","#cd2a43"],
+    violet:["#9b5cff","#102a67"],
+    gold:["#ffe15c","#e87818"],
+    forest:["#2f9b57","#102a67"],
+    sky:["#62d9ff","#f2d34f"]
+  };
+  const [highHex,lowHex]=schemes[state.lpBarScheme]||schemes.classic;
+  const high=hexRgb(highHex), low=hexRgb(lowHex);
+  const t=Math.max(0,Math.min(1,1-v/8000));
+  const c=mixRgb(high,low,t);
+  return[
+    `rgb(${c.r},${c.g},${c.b})`,
+    `rgba(${c.r},${c.g},${c.b},.30)`
+  ];
+}
+
 function updateLifeBar(p){ 
  
   const v=Math.max(0,Number(state.lp[p-1])||0); 
@@ -1498,7 +1461,7 @@ function updateLifeBar(p){
  
   const[c,g]=lifeColor(v); 
  
-  f.style.backgroundColor=c; 
+  f.style.background=c;
   f.style.boxShadow=`0 0 11px ${g}`; 
 } 
  
@@ -2663,7 +2626,7 @@ function setQuickTimer(minutes){
 function openTimer(){
 
   openModal(
-    "Timer duello",
+    "Timer",
     `
       <div class="timer-display-row">
         <div 
@@ -2831,88 +2794,224 @@ $("#timerBtn").addEventListener("pointerdown",e=>{
   openTimer(); 
 }); 
  
-/* PERSONALIZZAZIONE COLORI PLAYER
-   tap = apre i due colori separati
-   long press = ripristina entrambi ai colori originali
-*/
-
+/* PERSONALIZZAZIONE PLAYER */
 let bgLongPress=null;
 let bgLongPressed=false;
+let presetDeleteTimers={};
 
-function openPlayerColors(){
+const BAR_SCHEMES=[
+  ["classic","Classica"],
+  ["violet","Viola · Blu scuro"],
+  ["gold","Giallo · Arancione"],
+  ["forest","Verde scuro · Blu scuro"],
+  ["sky","Azzurro · Giallo"]
+];
+
+function getPresets(){
+  try{
+    const x=JSON.parse(localStorage.getItem("ygo-presets")||"[]");
+    return Array.isArray(x)?x:[];
+  }catch(e){return []}
+}
+function savePresets(list){
+  safeSet("ygo-presets",JSON.stringify(list));
+}
+function currentPresetData(){
+  return {
+    playerBg:state.playerBg||"",
+    lpColor:state.lpColor||"",
+    lpBarScheme:state.lpBarScheme||"classic",
+    images:[...state.images],
+    names:[...state.names]
+  };
+}
+function applyPreset(p){
+  if(!p)return;
+  state.playerBg=typeof p.playerBg==="string"?p.playerBg:"";
+  state.lpColor=typeof p.lpColor==="string"?p.lpColor:"";
+  state.lpBarScheme=BAR_SCHEMES.some(x=>x[0]===p.lpBarScheme)?p.lpBarScheme:"classic";
+  if(Array.isArray(p.images)&&p.images.length===2) state.images=p.images.map(x=>String(x||""));
+  if(Array.isArray(p.names)&&p.names.length===2) state.names=p.names.map((x,i)=>String(x||"PLAYER "+(i+1)));
+  applyBackground();
+  render();
+  save();
+}
+
+function openPlayerCustomization(){
+  openModal(
+    "Personalizzazione Player",
+    `
+      <div class="preset-actions">
+        <button class="preset-btn" id="openColorSelection" type="button">Selezione Colori</button>
+        <button class="preset-btn" id="openPresets" type="button">Preset</button>
+      </div>
+    `
+  );
+  $("#openColorSelection").addEventListener("pointerdown",e=>{
+    e.preventDefault();
+    openColorSelection();
+  });
+  $("#openPresets").addEventListener("pointerdown",e=>{
+    e.preventDefault();
+    openPresets();
+  });
+}
+
+function openColorSelection(){
   const playerValue=state.playerBg||"#12161f";
   const lpValue=state.lpColor||"#f6f7fb";
-
   openModal(
-    "Colori player",
+    "Selezione Colori",
     `
       <div class="color-settings">
         <section class="color-setting">
-          <div class="color-setting-title"><b>Interfaccia player</b><small>Colore personalizzato</small></div>
-          <div class="color-value-row">
-            <div class="color-preview" id="playerColorPreview"></div>
-            <input class="color-hex" id="playerColorHex" type="text" inputmode="text" maxlength="7" value="${playerValue}" aria-label="Codice HEX colore player">
-            <input class="color-picker" id="playerColorPicker" type="color" value="${playerValue}" aria-label="Scegli colore player">
+          <div class="color-setting-title">
+            <b>Interfaccia Player</b>
+            <small>Colore dello sfondo del player</small>
           </div>
+          <input class="color-picker" id="playerColorPicker" type="color" value="${playerValue}" aria-label="Cambia colore interfaccia player">
         </section>
+
         <section class="color-setting">
-          <div class="color-setting-title"><b>Cifre Life Points</b><small>Colore personalizzato</small></div>
-          <div class="color-value-row">
-            <div class="color-preview" id="lpColorPreview"></div>
-            <input class="color-hex" id="lpColorHex" type="text" inputmode="text" maxlength="7" value="${lpValue}" aria-label="Codice HEX Life Points">
-            <input class="color-picker" id="lpColorPicker" type="color" value="${lpValue}" aria-label="Scegli colore Life Points">
+          <div class="color-setting-title">
+            <b>Cifre Life Points</b>
+            <small>Colore dei numeri dei Life Points</small>
           </div>
+          <input class="color-picker" id="lpColorPicker" type="color" value="${lpValue}" aria-label="Cambia colore cifre Life Points">
+        </section>
+
+        <section class="color-setting">
+          <div class="color-setting-title">
+            <b>Barra Life Points</b>
+            <small>Gradiente: ${escapeHtml((BAR_SCHEMES.find(x=>x[0]===state.lpBarScheme)||BAR_SCHEMES[0])[1])}</small>
+          </div>
+          <button class="preset-btn" id="lpBarSchemeBtn" type="button" style="height:40px">CAMBIA</button>
         </section>
       </div>
     `
   );
 
-  const setupColor=(type)=>{
-    const isPlayer=type==="player";
-    const preview=$("#"+(isPlayer?"player":"lp")+"ColorPreview");
-    const hex=$("#"+(isPlayer?"player":"lp")+"ColorHex");
-    const picker=$("#"+(isPlayer?"player":"lp")+"ColorPicker");
+  $("#playerColorPicker").addEventListener("input",e=>{
+    state.playerBg=e.target.value.toLowerCase()==="#12161f"?"":e.target.value.toLowerCase();
+    applyBackground(); save();
+  });
+  $("#lpColorPicker").addEventListener("input",e=>{
+    state.lpColor=e.target.value.toLowerCase()==="#f6f7fb"?"":e.target.value.toLowerCase();
+    applyBackground(); save();
+  });
+  $("#lpBarSchemeBtn").addEventListener("pointerdown",e=>{
+    e.preventDefault();
+    openLifeBarSchemes();
+  });
+}
 
-    const current=()=>isPlayer?(state.playerBg||"#12161f"):(state.lpColor||"#f6f7fb");
+function openLifeBarSchemes(){
+  openModal(
+    "Barra Life Points",
+    `
+      <div class="preset-list">
+        ${BAR_SCHEMES.map(([id,name])=>`
+          <button class="preset-row" type="button" data-bar-scheme="${id}">
+            <span>${escapeHtml(name)}</span>
+            <small>${id===state.lpBarScheme?"ATTIVO":""}</small>
+          </button>
+        `).join("")}
+      </div>
+    `
+  );
+  $$(".preset-row",modalBody).forEach(b=>b.addEventListener("pointerdown",e=>{
+    e.preventDefault();
+    state.lpBarScheme=b.dataset.barScheme;
+    applyBackground();
+    save();
+    closeModal();
+    openColorSelection();
+  }));
+}
 
-    const refresh=()=>{
-      const value=current();
-      preview.style.background=value;
-      hex.value=value.toUpperCase();
-      picker.value=value;
-    };
+function openPresets(){
+  openModal(
+    "Preset",
+    `
+      <div class="preset-actions">
+        <button class="preset-btn" id="savePresetBtn" type="button">Salva set corrente</button>
+        <button class="preset-btn" id="showPresetBtn" type="button">Visualizza preset esistenti</button>
+      </div>
+    `
+  );
+  $("#savePresetBtn").addEventListener("pointerdown",e=>{
+    e.preventDefault();
+    openPresetSave();
+  });
+  $("#showPresetBtn").addEventListener("pointerdown",e=>{
+    e.preventDefault();
+    openPresetList();
+  });
+}
 
-    const setColor=(raw)=>{
-      let value=String(raw||"").trim();
-      if(!value.startsWith("#")) value="#"+value;
-      if(!/^#[0-9a-fA-F]{6}$/.test(value)) return false;
-      value=value.toLowerCase();
-
-      if(isPlayer){
-        state.playerBg=value==="#12161f"?"":value;
-      }else{
-        state.lpColor=value==="#f6f7fb"?"":value;
-      }
-      applyBackground();
-      save();
-      refresh();
-      return true;
-    };
-
-    picker.addEventListener("input",()=>setColor(picker.value));
-    hex.addEventListener("change",()=>{ if(!setColor(hex.value)) refresh(); });
-    hex.addEventListener("keydown",e=>{
-      if(e.key==="Enter"){
-        e.preventDefault();
-        if(!setColor(hex.value)) refresh();
-        hex.blur();
-      }
+function openPresetSave(){
+  openModal(
+    "Salva preset",
+    `
+      <input class="preset-save-name" id="presetName" maxlength="30" placeholder="Nome del preset" autocomplete="off">
+      <button class="preset-btn" id="confirmPresetSave" type="button" style="margin-top:8px">SALVA</button>
+    `
+  );
+  const input=$("#presetName");
+  $("#confirmPresetSave").addEventListener("pointerdown",e=>{
+    e.preventDefault();
+    const name=input.value.trim();
+    if(!name)return;
+    const list=getPresets();
+    list.push({
+      id:Date.now()+Math.random(),
+      name:name.slice(0,30),
+      ...currentPresetData()
     });
-    refresh();
-  };
+    savePresets(list);
+    openPresetList();
+  });
+}
 
-  setupColor("player");
-  setupColor("lp");
+function openPresetList(){
+  const list=getPresets();
+  openModal(
+    "Preset esistenti",
+    `
+      <div class="preset-list">
+        ${list.length?list.map(p=>`
+          <button class="preset-row" type="button" data-preset-id="${String(p.id)}">
+            <span>${escapeHtml(p.name)}</span>
+            <small>TOCCO: CARICA · 3s: ELIMINA</small>
+          </button>
+        `).join(""):`<div class="preset-empty">Nessun preset salvato</div>`}
+      </div>
+    `
+  );
+
+  $$(".preset-row",modalBody).forEach(row=>{
+    const id=row.dataset.presetId;
+    const clear=()=>{
+      clearTimeout(presetDeleteTimers[id]);
+      delete presetDeleteTimers[id];
+    };
+    row.addEventListener("pointerdown",e=>{
+      e.preventDefault();
+      clear();
+      presetDeleteTimers[id]=setTimeout(()=>{
+        const updated=getPresets().filter(p=>String(p.id)!==String(id));
+        savePresets(updated);
+        openPresetList();
+      },3000);
+    });
+    ["pointerup","pointercancel","pointerleave"].forEach(t=>row.addEventListener(t,clear));
+    row.addEventListener("click",()=>{
+      clear();
+      const p=getPresets().find(x=>String(x.id)===String(id));
+      if(p)applyPreset(p);
+      closeModal();
+    });
+  });
 }
 
 $("#bgBtn").addEventListener("pointerdown",e=>{
@@ -2923,6 +3022,7 @@ $("#bgBtn").addEventListener("pointerdown",e=>{
     bgLongPressed=true;
     state.playerBg="";
     state.lpColor="";
+    state.lpBarScheme="classic";
     applyBackground();
     save();
   },650);
@@ -2931,7 +3031,7 @@ $("#bgBtn").addEventListener("pointerdown",e=>{
 ["pointerup","pointercancel","pointerleave"].forEach(t=>{
   $("#bgBtn").addEventListener(t,e=>{
     clearTimeout(bgLongPress);
-    if(t==="pointerup"&&!bgLongPressed) openPlayerColors();
+    if(t==="pointerup"&&!bgLongPressed) openPlayerCustomization();
   });
 });
 
@@ -2990,6 +3090,7 @@ resetRandomSequences();
  
 if(!/^#[0-9a-fA-F]{6}$/.test(state.playerBg)) state.playerBg="";
 if(!/^#[0-9a-fA-F]{6}$/.test(state.lpColor)) state.lpColor="";
+if(!BAR_SCHEMES.some(x=>x[0]===state.lpBarScheme)) state.lpBarScheme="classic";
 
 applyBackground(); 
  
@@ -3001,6 +3102,4 @@ render();
 </script> 
  
 </body> 
-</html>
-</html>
 </html>
