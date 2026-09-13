@@ -296,6 +296,9 @@ button:active{
   transform:scale(.97); 
 } 
  
+.pname{
+  text-shadow:var(--name-text-shadow,0 0 1px rgba(255,255,255,.98),0 0 4px rgba(255,255,255,.58));
+}
 .p1 .pname{color:var(--name-color,#a9edff)} 
 .p2 .pname{color:var(--name-color,#d1bdff)} 
  
@@ -884,6 +887,17 @@ button:active{
 .color-picker::-moz-color-swatch{border:0;border-radius:8px}
 .color-picker:active{transform:scale(.95)}
 
+.lp-gradient-preview{
+  width:54px;height:40px;padding:3px;
+  border-radius:11px;border:1px solid rgba(255,255,255,.14);
+  cursor:pointer;
+  -webkit-appearance:none;appearance:none;
+  background-clip:padding-box;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 6px 18px #0003;
+  transition:.2s;
+}
+.lp-gradient-preview:active{transform:scale(.95)}
+
 .preset-actions{display:grid;gap:7px}
 .preset-btn{
   width:100%;height:45px;border-radius:13px;
@@ -1438,11 +1452,19 @@ function applyBackground(){
   }
   const lp=hexRgb(state.lpColor)||{r:246,g:247,b:251};
   const lpGlow=mixRgb(lp,{r:255,g:255,b:255},.32);
-  const lpLight=(lp.r*.299+lp.g*.587+lp.b*.114)>220;
+  const contrastBase=hexRgb(state.playerBg)||{r:18,g:22,b:31};
+  const playerLight=(contrastBase.r*.299+contrastBase.g*.587+contrastBase.b*.114)>180;
+  const patina=playerLight
+    ?"0 0 1px rgba(0,0,0,.98),0 0 4px rgba(0,0,0,.58),0 5px 30px #0008"
+    :"0 0 1px rgba(255,255,255,.98),0 0 4px rgba(255,255,255,.58),0 5px 30px #0008";
+  const namePatina=playerLight
+    ?"0 0 1px rgba(0,0,0,.98),0 0 4px rgba(0,0,0,.58)"
+    :"0 0 1px rgba(255,255,255,.98),0 0 4px rgba(255,255,255,.58)";
   root.style.setProperty("--lp-color",state.lpColor||"#f6f7fb");
-  root.style.setProperty("--lp-text-shadow",lpLight?"0 5px 30px #0008":"0 0 1px rgba(255,255,255,.98),0 0 4px rgba(255,255,255,.58),0 5px 30px #0008");
+  root.style.setProperty("--lp-text-shadow",patina);
   root.style.setProperty("--lp-glow",`rgba(${rgbString(lpGlow)},.34)`);
   root.style.setProperty("--name-color",state.nameColor||"");
+  root.style.setProperty("--name-text-shadow",namePatina);
 }
  
 /* LIFE POINTS */ 
@@ -2833,6 +2855,7 @@ const BAR_SCHEMES=[
   ["classic","Classica"],["violet","Viola · Blu scuro"],["gold","Giallo · Arancione"],["forest","Verde scuro · Blu scuro"],["sky","Azzurro · Giallo"],["redblack","Rosso · Nero"],["cyanviolet","Ciano · Viola"],["orangecrimson","Arancione · Cremisi"],["emeraldteal","Smeraldo · Petrolio"],["roseblue","Rosa · Blu"]
 ];
 function barGradient(id){const m={classic:["#5ceb8a","#5ceb8a","#ffe04f","#ff9d2e","#e3263f"],violet:["#9b5cff","#102a67"],gold:["#ffe15c","#e87818"],forest:["#2f9b57","#102a67"],sky:["#62d9ff","#f2d34f"],redblack:["#ff4d6d","#160d24"],cyanviolet:["#45f3ff","#713cff"],orangecrimson:["#ffb52e","#d51f3f"],emeraldteal:["#36e39a","#075f73"],roseblue:["#ff6fae","#2458ff"]};const a=m[id]||m.classic;return id==='classic'?`linear-gradient(90deg,${a[0]} 0%,${a[1]} 32%,${a[2]} 55%,${a[3]} 76%,${a[4]} 100%)`:`linear-gradient(90deg,${a[0]},${a[1]})`;}
+function barStartColor(id){const m={classic:"#5ceb8a",violet:"#9b5cff",gold:"#ffe15c",forest:"#2f9b57",sky:"#62d9ff",redblack:"#ff4d6d",cyanviolet:"#45f3ff",orangecrimson:"#ffb52e",emeraldteal:"#36e39a",roseblue:"#ff6fae"};return m[id]||m.classic;}
 
 function getPresets(){
   try{
@@ -2922,7 +2945,7 @@ function openColorSelection(){
             <b>Barra Life Points</b>
             <small>Gradiente: ${escapeHtml((BAR_SCHEMES.find(x=>x[0]===state.lpBarScheme)||BAR_SCHEMES[0])[1])}</small>
           </div>
-          <button class="lp-gradient-preview" id="lpBarSchemeBtn" type="button" aria-label="Cambia gradiente" style="background:${barGradient(state.lpBarScheme)}"></button>
+          <button class="lp-gradient-preview" id="lpBarSchemeBtn" type="button" aria-label="Cambia gradiente" style="background:${barStartColor(state.lpBarScheme)}"></button>
         </section>
       </div>
     `
